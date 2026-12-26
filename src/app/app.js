@@ -42,7 +42,7 @@ var App = (function() {
       return false;
     }
 
-    // Adapted from https://github.com/Modernizr/Modernizr/blob/master/feature-detects/webgl-extensions.js
+    // Adapted from https://github.com/Modernizr/Modernizr/blob/b389d0b5476b2452ddcd44e75aaa99823b500dbc/feature-detects/webgl-extensions.js
     var canvas = document.createElement("canvas");
     var webgl_context = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
     if (webgl_context === null) {
