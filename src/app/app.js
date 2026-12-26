@@ -38,7 +38,7 @@ var App = (function() {
   };
 
   var detectWebGL = function() {
-    if (!window.WebGLRenderingContext) {
+    if (window.WebGLRenderingContext === undefined) {
       return false;
     }
 
@@ -60,7 +60,7 @@ var App = (function() {
   };
 
   var init = function(gridTexture) {
-    if (!detectWebGL()) {
+    if (detectWebGL() !== true) {
       showLoadFailureMessage();
       return;
     }
