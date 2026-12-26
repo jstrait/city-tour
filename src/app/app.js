@@ -37,30 +37,24 @@ var App = (function() {
     neighborhoods: [],
   };
 
-  var detectWebGL = function() {
-    if (window.WebGLRenderingContext === undefined) {
+  var detectWebGL2 = function() {
+    if (window.WebGL2RenderingContext === undefined) {
       return false;
     }
 
-    // Adapted from https://github.com/Modernizr/Modernizr/blob/b389d0b5476b2452ddcd44e75aaa99823b500dbc/feature-detects/webgl-extensions.js
     var canvas = document.createElement("canvas");
-    var webgl_context = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-    if (webgl_context === null) {
-      return false;
-    }
-
-    return true;
+    return (canvas.getContext("webgl2") !== null);
   };
 
   var showLoadFailureMessage = function() {
     var loadingMessage = document.getElementById("loading-message");
-    loadingMessage.innerText = "This site is not compatible with your browser, because it requires WebGL.";
+    loadingMessage.innerText = "This site is not compatible with your browser, because it requires WebGL 2.";
     loadingMessage.classList.add("flex");
     loadingMessage.classList.remove("display-none");
   };
 
   var init = function(gridTexture) {
-    if (detectWebGL() !== true) {
+    if (detectWebGL2() !== true) {
       showLoadFailureMessage();
       return;
     }
